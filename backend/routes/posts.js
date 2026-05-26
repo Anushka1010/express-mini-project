@@ -6,6 +6,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try {
     const posts = await fetchAllPosts();
+    console.log(posts)
     res.status(200).json(posts);
   } catch (error) {
     console.error('Error getting posts:', error);
@@ -64,4 +65,4 @@ router.patch('/:id/edit', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;
