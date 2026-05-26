@@ -6,6 +6,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try {
     const posts = await fetchAllPosts();
+    console.log("1")
     console.log(posts)
     res.status(200).json(posts);
   } catch (error) {

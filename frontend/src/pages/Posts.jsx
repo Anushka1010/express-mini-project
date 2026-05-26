@@ -11,6 +11,7 @@ export default function Posts() {
     async function getPosts() {
       try {
         const response = await axios('http://localhost:5000/posts');
+        console.log("2")
         console.log(response);
         setPosts(response.data);
       } catch (err) {

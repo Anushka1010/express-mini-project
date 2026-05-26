@@ -1,10 +1,8 @@
+import 'dotenv/config'
 // Import the express module
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import postsRouter from './routes/posts.js';
-
-dotenv.config();
 
 // Create an instance of the express application
 const app=express();

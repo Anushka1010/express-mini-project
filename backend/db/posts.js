@@ -3,6 +3,7 @@ import db from '../firebase.js';
 
 export const fetchAllPosts = async () => {
   const querySnapshot = await getDocs(collection(db, 'posts'));
+  console.log("0")
   console.log(querySnapshot)
   return querySnapshot.docs.map((document) => ({
     id: document.id,
