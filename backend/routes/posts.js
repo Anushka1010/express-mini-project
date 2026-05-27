@@ -30,9 +30,9 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.get('/user/:userid', async (req, res) => {
+router.get('/:name', async (req, res) => {
   try {
-    const posts = await fetchPostByUser(req.params.userid);
+    const posts = await fetchPostByUser(req.params.name);
 
     if (!posts || posts.length === 0) {
       return res.status(404).json({ message: 'Posts not found' });

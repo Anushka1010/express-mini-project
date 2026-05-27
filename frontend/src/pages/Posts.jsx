@@ -26,24 +26,29 @@ export default function Posts() {
   }, []);
 
   return (
-    <div className="posts-page">
-      <header className="posts-header">
+    <div className="posts-page" style={{ fontFamily: 'sans-serif', padding: '20px' }}>
+        <header className="posts-header">
         <h1>Posts</h1>
-      </header>
-
-      {isLoading && <p className="status-message">Loading posts...</p>}
-      {error && <p className="status-message error-message">{error}</p>}
-      {!isLoading && !error && posts.length === 0 && <p className="status-message">No posts found yet.</p>}
-
-      <div className="posts-grid">
+        </header>
+        
+        {isLoading && <p className="statSus-message">Loading posts...</p>}
+        {error && <p className="status-message error-message">{error}</p>}
+        {!isLoading && !error && posts.length === 0 && <p className="status-message">No posts found yet.</p>}
+        
+        <div className="posts-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
         {posts.map(post => (
-          <article className="post-card" key={post.id}>
+            <article className="post-card" key={post.id} style={{ border: '1px solid #ccc', padding: '15px', borderRadius: '8px' }}>
             <h2>{post.content}</h2>
-            <p className="post-creator">{post.name}</p>
-            <p className="post-recent-edit">{post.recent_edit} likes</p>
-          </article>
+            <p className="post-creator">By: {post.name}</p>
+            
+            <p className="post-recent-edit">
+                {post.likes ?? 0} likes • {post.recent_edit?.seconds 
+                ? new Date(post.recent_edit.seconds * 1000).toLocaleDateString() 
+                : ''}
+            </p>
+            </article>
         ))}
-      </div>
+        </div>
     </div>
-  )
+    )
 }

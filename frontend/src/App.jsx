@@ -7,7 +7,7 @@ function App() {
       <nav>
         <NavLink to='/'>Home</NavLink>
         <NavLink to='/posts'>All Posts</NavLink>
-        <NavLink to='/posts/userid'>Your Posts</NavLink>
+        <NavLink to='/posts/name'>Your Posts</NavLink>
       </nav>
       <Outlet />
     </div>
