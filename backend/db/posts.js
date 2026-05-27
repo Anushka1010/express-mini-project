@@ -22,8 +22,33 @@ export const createPost = async (postData) => {
   return docRef.id;
 };
 
-///
+export const fetchPostByUser = async (username) => {
+  const postsRef = collection(db, 'posts');
+  const q = query(postsRef, where('name', '==', username));
+  const querySnapshot = await getDocs(q);
+  
+  return querySnapshot.docs.map((document) => ({
+    id: document.id,
+    ...document.data(),
+  }));
+};
 
+export const updatePost = async (postId, newContent) => {
+  const postRef = doc(db, 'posts', postId);
+  await updateDoc(postRef, {
+    content: newContent,
+    recent_edit: serverTimestamp()
+  });
+};
+
+export const deletePost = async (postId) => {
+  const postRef = doc(db, 'posts', postId);
+  await deleteDoc(postRef);
+};
+
+
+///
+/*
 export const fetchPostById = async (id) => {
   const postSnapshot = await getDoc(doc(db, 'posts', id));
 
@@ -67,3 +92,4 @@ export const updatePost = async (id, input) => {
 
   return fetchPostById(id);
 };
+*/

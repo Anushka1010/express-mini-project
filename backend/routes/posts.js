@@ -1,5 +1,5 @@
 import express from 'express';
-import { fetchAllPosts, createPost, fetchPostById, fetchPostByUser, updatePost } from '../db/posts.js';
+import { fetchAllPosts, createPost, fetchPostByUser, updatePost, deletePost } from '../db/posts.js';
 
 const router = express.Router();
 
@@ -30,9 +30,43 @@ router.post('/', async (req, res) => {
   }
 });
 
+router.get('/user/:username', async (req, res) => {
+  try {
+    const posts = await fetchPostByUser(req.params.username);
+    res.status(200).json(posts);
+  } catch (error) {
+    console.error('Error filtering posts:', error);
+    res.status(500).json({ message: 'Error filtering posts' });
+  }
+});
+
+router.put('/:id', async (req, res) => {
+  try {
+    const { content } = req.body;
+    if (!content) return res.status(400).json({ message: 'Content is required' });
+
+    await updatePost(req.params.id, content);
+    res.status(200).json({ message: 'Post updated successfully' });
+  } catch (error) {
+    console.error('Error updating post:', error);
+    res.status(500).json({ message: 'Error updating post' });
+  }
+});
+
+
+router.delete('/:id', async (req, res) => {
+  try {
+    await deletePost(req.params.id);
+    res.status(200).json({ message: 'Post deleted successfully' });
+  } catch (error) {
+    console.error('Error deleting post:', error);
+    res.status(500).json({ message: 'Error deleting post' });
+  }
+});
 
 ////
 
+/*
 router.get('/:id', async (req, res) => {
   try {
     const post = await fetchPostById(req.params.id);
@@ -83,5 +117,5 @@ router.patch('/:id/edit', async (req, res) => {
     });
   }
 });
-
+*/
 export default router;
