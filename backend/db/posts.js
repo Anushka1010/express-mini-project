@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDoc, getDocs, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import db from '../firebase.js';
 
 export const fetchAllPosts = async () => {
@@ -10,6 +10,19 @@ export const fetchAllPosts = async () => {
     ...document.data(),
   }));
 };
+
+export const createPost = async (postData) => {
+  const docRef = await addDoc(collection(db, 'posts'), {
+    content: postData.content,
+    name: postData.name,
+    likes: 0, // New posts start with 0 likes
+    recent_edit: serverTimestamp(),
+  });
+  
+  return docRef.id;
+};
+
+///
 
 export const fetchPostById = async (id) => {
   const postSnapshot = await getDoc(doc(db, 'posts', id));

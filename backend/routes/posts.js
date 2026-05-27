@@ -1,5 +1,5 @@
 import express from 'express';
-import { fetchAllPosts, fetchPostById, fetchPostByUser, updatePost } from '../db/posts.js';
+import { fetchAllPosts, createPost, fetchPostById, fetchPostByUser, updatePost } from '../db/posts.js';
 
 const router = express.Router();
 
@@ -14,6 +14,24 @@ router.get('/', async (req, res) => {
     res.status(500).json({ message: 'Error getting posts' });
   }
 });
+
+router.post('/', async (req, res) => {
+  try {
+    const { name, content } = req.body;
+    if (!name || !content) {
+      return res.status(400).json({ message: 'Name and content are required fields.' });
+    }
+    const newPostId = await createPost({ name, content });
+    res.status(201).json({ id: newPostId, message: 'Post created successfully!' });
+
+  } catch (error) {
+    console.error('Error creating post:', error);
+    res.status(500).json({ message: 'Error creating post' });
+  }
+});
+
+
+////
 
 router.get('/:id', async (req, res) => {
   try {
